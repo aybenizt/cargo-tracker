@@ -1,0 +1,105 @@
+Phase 3 Description
+Task
+In phase 3, you will write a web API to your application. The API will follow RESTful approach. In RESTFul:
+
+You use a uniform clear resource name as:
+ document/1123/row/134 will denote the row with id 134 of the document with id 1123
+
+HTTP methods are mapped to CRUD operation as:
+
+GET get/retrieve the value of the resource
+POST create/construct a resource
+PUT update a resource
+DELETE delete a resource
+Use JSON as response and request body.
+
+There will be no notification or session continuity in this phase. For example attaching a resource, than updating it than detaching it in three requests will not be possible . Each request will be an independent request as RESTFul suggests.
+
+Environment
+You can choose to implement it in Django, Flask or Tornado. You need to import your phase 1 library and use it to implement your web views.
+
+For Django you need to: 
+
+Setup your routes in urls.py for your entry points
+Check your method type from request.method for RESTFul operations
+Use json.loads() on request.body to get JSON request payload
+Use https://docs.djangoproject.com/en/5.2/ref/request-response/#jsonresponse-objects response objects to create a response
+In order to implement errors you can encapsulate result value in a result object as:
+
+{ "result": "error",
+  "reason": "object does not exist"
+}
+or
+
+{ "result": "success",
+  "value": { actual document here}
+}
+Do not implement attach or watch family of methods. Only implement CRUD operations with intuitive naming and convention.
+
+Testing
+Create test scripts for showing all implemented methods in a web API tool like postman. Prepare and submit it with your implementation.
+
+REMINDERS
+Include a README file that contains:
+Your project selection,
+Project member names and IDs,
+A short description of your project and the contents of each file.
+
+Because Phase 3 is stateless and follows REST principles, you are NOT required to implement attach/watch or any continuous/real-time update mechanisms. Doing so will NOT award any additional points.
+
+Unlike Phase 2, you are not required to prepare scripted scenario files.  However, you must be able to demonstrate the full functionality of your system live.
+
+You may use scripts or tools (Postman, curl, small helper scripts) if they help you set up or reset the system while trying to present a feature of your system.  They are not mandatory if u can show ur system's whole functionality without any scripts that is ok.
+
+Any feature that cannot be shown during your presentation cannot be graded.   This may also affect your System Architecture score.
+
+GRADING RUBRIC
+
+1. System Architecture & Features - 65 Puan
+
+  a) General Correctness of the System
+  b) RESTful API Structure
+     - Correct and consistent use of REST conventions.
+     - Proper HTTP method usage (GET/POST/PUT/DELETE).
+   
+  c) Previous Phase Integration
+     - Phase 1 logic must function correctly within the web API.
+     - “Attach / watch” family of methods is not required.
+       (Important Note: Because REST is stateless, these methods are intentionally
+        excluded. U do not need any session-based, continuous, or real-time
+        mechanisms for this phase. Optional advanced features from Phase 4 are welcome
+        but do NOT give extra points)
+
+  d) CRUD Completeness
+     - Create, Read, Update, Delete operations must work correctly for your model.
+     NOT MANDOTORY BUT RECOMMENDED:
+      - A consistent error-handling strategy must be implemented
+         (e.g., JSON error objects or an equivalent uniform method).
+
+Note: These are not the only criteria for the 65 points; they are examples of potential areas of focus.
+Note: You may want to keep your URL structure consistent.  
+      For example: /resource/<id>/sub/<id>  
+      This is NOT graded separately, but using a clear and uniform style makes your API:
+      * easier to understand,
+      * easier to test,
+      * easier to evaluate
+      * MOST IMPORTANTLY: easier to maintain.
+
+
+
+2. Individual Understanding - 20 Puan
+
+- Every student is evaluated individually.
+- Each student must clearly explain the structure, design choices, and code flow.
+- Students who cannot explain their own system can receive at most 40/100 overall.
+
+
+3. Presentation - 15 Puan
+
+- Students must demonstrate the full functionality of their project live.
+- Every important feature must be shown (CRUD operations, error handling, correct behavior).
+- Scripts/tools are optional: use them only if they help set up/reset the system.
+- Any functionality that cannot be demonstrated cannot be graded, and this may affect
+  the System Architecture score as well.
+
+

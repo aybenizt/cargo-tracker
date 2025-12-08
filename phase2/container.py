@@ -5,6 +5,9 @@ from __future__ import annotations
 import json
 from typing import Any, List, Optional, Set, Tuple
 
+from time import sleep
+from threading import get_ident
+
 from cargo_item import CargoItem
 
 # Define container types that are stationary
@@ -94,6 +97,10 @@ class Container:
 
     def setlocation(self, long: float, latt: float) -> None:
         """Sets the new location of the container and notifies trackers/items."""
+
+        print(f"before sleep : {get_ident()}")
+        sleep(10.05)
+        print(f"after sleep : {get_ident()}")
         if self._deleted:
             raise RuntimeError(f"Container '{self.cid}' has been deleted")
 
