@@ -1,0 +1,190 @@
+{
+  "info": {
+    "name": "Phase 3 REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "CRUD-only REST API built on Phase 2 cargo tracking logic."
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {"raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"]}
+      }
+    },
+    {
+      "name": "Create Item",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sendernam\": \"S\",\n  \"recipnam\": \"R\",\n  \"recipaddr\": \"Addr\",\n  \"owner\": \"Owner\"\n}"
+        },
+        "url": {"raw": "{{base_url}}/items", "host": ["{{base_url}}"], "path": ["items"]}
+      }
+    },
+    {
+      "name": "List Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {"raw": "{{base_url}}/items", "host": ["{{base_url}}"], "path": ["items"]}
+      }
+    },
+    {
+      "name": "Get Item",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/items/{{item_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["items", "{{item_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Item",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recipient_address\": \"New Address\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/items/{{item_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["items", "{{item_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Complete Item",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/items/{{item_id}}/complete",
+          "host": ["{{base_url}}"],
+          "path": ["items", "{{item_id}}", "complete"]
+        }
+      }
+    },
+    {
+      "name": "Create Container",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cid\": \"CONT1\",\n  \"description\": \"Truck\",\n  \"type\": \"Truck\",\n  \"loc\": [0, 0]\n}"
+        },
+        "url": {"raw": "{{base_url}}/containers", "host": ["{{base_url}}"], "path": ["containers"]}
+      }
+    },
+    {
+      "name": "List Containers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {"raw": "{{base_url}}/containers", "host": ["{{base_url}}"], "path": ["containers"]}
+      }
+    },
+    {
+      "name": "Get Container",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/containers/{{cid}}",
+          "host": ["{{base_url}}"],
+          "path": ["containers", "{{cid}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Container Location",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"loc\": [10.5, 20.5]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/containers/{{cid}}",
+          "host": ["{{base_url}}"],
+          "path": ["containers", "{{cid}}"]
+        }
+      }
+    },
+    {
+      "name": "Load Items",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\"CI00000001\"]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/containers/{{cid}}/items",
+          "host": ["{{base_url}}"],
+          "path": ["containers", "{{cid}}", "items"]
+        }
+      }
+    },
+    {
+      "name": "Unload Item",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/containers/{{cid}}/items/{{item_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["containers", "{{cid}}", "items", "{{item_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Container Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/containers/{{cid}}/items",
+          "host": ["{{base_url}}"],
+          "path": ["containers", "{{cid}}", "items"]
+        }
+      }
+    },
+    {
+      "name": "Item Status (all)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {"raw": "{{base_url}}/status/items", "host": ["{{base_url}}"], "path": ["status", "items"]}
+      }
+    },
+    {
+      "name": "Item Status (filtered)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\"CI00000001\"],\n  \"view\": {\n    \"top\": 90,\n    \"left\": -180,\n    \"bottom\": -90,\n    \"right\": 180\n  }\n}"
+        },
+        "url": {"raw": "{{base_url}}/status/items", "host": ["{{base_url}}"], "path": ["status", "items"]}
+      }
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:8000"},
+    {"key": "item_id", "value": "CI00000001"},
+    {"key": "cid", "value": "CONT1"}
+  ]
+}
