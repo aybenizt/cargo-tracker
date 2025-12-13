@@ -143,9 +143,9 @@ def stop_server(proc):
     print("--- Stopping Server ---")
     proc.kill()
     proc.wait()
-    """  if os.path.exists(STATE_FILE):
+    if os.path.exists(STATE_FILE):
         try: os.remove(STATE_FILE)
-        except OSError: pass  """
+        except OSError: pass
 
 def run_scenario_1_concurrency():
     # 1. Two updaters updating at the same time
@@ -154,37 +154,23 @@ def run_scenario_1_concurrency():
     server = start_server()
     try:
         # Setup container
-        setup = ["CREATE_CONTAINER RACE_CONT Truck Truck 0 0"
-                 ]
-        """
-        "CREATE_ITEM S1 R1 A1 O1", 2.0,
-                 "LOAD CI00000001 RACE_CONT",
-                 "UNLOAD CI00000001",
-                 "LOAD CI00000001 RACE_CONT2"
-        """
+        setup = ["CREATE_CONTAINER RACE_CONT Truck Truck 0 0", 2.0]
         
         # Two clients trying to set different locations at the same time
-        updater1 = [5.0, "SETLOC RACE_CONT 10.0 10.0"]
-        updater2 = [5.0, "SETLOC RACE_CONT 20.0 20.0",] # 50ms difference
+        updater1 = [2.0, "SETLOC RACE_CONT 10.0 10.0"]
+        updater2 = [2.05, "SETLOC RACE_CONT 20.0 20.0"] # 50ms difference
         
-        watcher = [0.5, "WATCH_CONTAINER RACE_CONT", 40.0]
+        watcher = [1.0, "WATCH_CONTAINER RACE_CONT", 5.0]
 
         clients = [
             DemoClient("Setup", "UPDATER", setup),
+            DemoClient("Racer1", "UPDATER", updater1),
+            DemoClient("Racer2", "UPDATER2", updater2),
             DemoClient("Observer", "WATCH_A", watcher)
         ]
-
-        C5 = [
-            DemoClient("Racer1", "UPDATER", updater1),
-            DemoClient("Racer2", "UPDATER2", updater2),]
         
         for c in clients: c.start()
-
-        for c in C5: c.start()
-
-        for c in C5: c.join()
         for c in clients: c.join()
-
     finally:
         stop_server(server)
 
@@ -211,7 +197,7 @@ def run_scenario_2_item_watchers():
         ]
 
         # Common Watchers (Watch Item 2)
-        w1 = [1.5, "WATCH CI00000002", "WATCH CI00000003", 2.7, "UNWATCH CI00000003", 10.0]
+        w1 = [1.5, "WATCH CI00000002", 10.0]
         w2 = [1.5, "WATCH CI00000002", 10.0]
         # Exclusive Watcher (Watch Item 3)
         w3 = [1.5, "WATCH CI00000003", 10.0]
@@ -299,10 +285,7 @@ def run_scenario_5_save():
     server = start_server()
     try:
         setup = [
-            "CREATE_ITEM S1 R1 A1 O1",
-            "CREATE_ITEM S2 R2 A2 O2",
-            "CREATE_CONTAINER CONT1 Truck Truck 0 0",
-            "CREATE_CONTAINER CONT2 Truck Truck 0 0",
+            "CREATE_ITEM SavedItem Recip Addr Owner",
             "SAVE",
             1.0, "QUIT"
         ]
@@ -322,7 +305,7 @@ def run_scenario_5_save():
     time.sleep(1)
 
     try:
-        verify = ["LIST_ITEMS", 1.0, "LOAD CI00000002 CONT2", "CREATE_ITEM S3 R3 A3 O3", "LIST_ITEMS", "QUIT"]
+        verify = ["LIST_ITEMS", 1.0, "QUIT"]
         c = DemoClient("Verifier", "VERIFIER", verify)
         c.start()
         c.join()
@@ -473,15 +456,10 @@ def run_scenario_9_view_filtering():
     server = start_server()
     try:
         setup = [
-            "CREATE_CONTAINER VIEW_CONT Truck Truck 5 5",
-            1.5,
-            "SETLOC VIEW_CONT 1 1",
-            1.0,
-            "SETLOC VIEW_CONT 20 20",   # move into widened view
-            "SETLOC VIEW_CONT 50 20",   # move into widened view
-            1.5,
-            "SETLOC VIEW_CONT 100 100",
-
+            "CREATE_CONTAINER VIEW_CONT Truck Truck 25 25",
+            2.0,
+            "SETLOC VIEW_CONT 0 0",   # move into widened view
+            2.0,
             "QUIT"
         ]
 
@@ -509,15 +487,14 @@ def run_scenario_9_view_filtering():
 
 def main():
     run_scenario_1_concurrency()
-    # run_scenario_3_container_watchers()
-    # run_scenario_2_item_watchers()
-    # run_scenario_4_mixed_watchers()
-    # run_scenario_5_save()
-    # run_scenario_6_wait_events()
-    # run_scenario_7_poll_vs_push()
-    
-    #run_scenario_8_disconnection()
-   # run_scenario_9_view_filtering()
+    run_scenario_2_item_watchers()
+    run_scenario_3_container_watchers()
+    run_scenario_4_mixed_watchers()
+    run_scenario_5_save()
+    run_scenario_6_wait_events()
+    run_scenario_7_poll_vs_push()
+    run_scenario_8_disconnection()
+    run_scenario_9_view_filtering()
 
 if __name__ == "__main__":
     main()
