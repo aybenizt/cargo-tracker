@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Phase 3 REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "CRUD-only REST API with tests."
+  },
+  "item": [
+    {
+      "name": "Health",
+      "event": [{"listen": "test", "script": {"exec": ["pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));"], "type": "text/javascript"}}],
+      "request": {"method": "GET", "url": "{{base_url}}/health"}
+    },
+    {
+      "name": "1. Create Item",
+      "event": [{"listen": "test", "script": {"exec": ["pm.test(\"Status code is 201\", () => pm.response.to.have.status(201));", "const res = pm.response.json();", "pm.collectionVariables.set(\"item_id\", res.value.id);"], "type": "text/javascript"}}],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"sendernam\": \"Sender\",\n  \"recipnam\": \"Recipient\",\n  \"recipaddr\": \"123 Main St\",\n  \"owner\": \"TestOwner\"\n}"}, 
+        "url": "{{base_url}}/items"
+      }
+    },
+    {
+      "name": "2. Create Container",
+      "event": [{"listen": "test", "script": {"exec": ["pm.test(\"Status code is 201\", () => pm.response.to.have.status(201));", "const res = pm.response.json();", "pm.collectionVariables.set(\"cid\", res.value.cid);"], "type": "text/javascript"}}],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"cid\": \"TESTCONT1\",\n  \"description\": \"Test Truck\",\n  \"type\": \"Truck\",\n  \"loc\": [10, 20]\n}"}, 
+        "url": "{{base_url}}/containers"
+      }
+    },
+    {
+      "name": "3. Load Item into Container",
+      "event": [{"listen": "test", "script": {"exec": ["pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));"], "type": "text/javascript"}}],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"items\": [\"{{item_id}}\"]\n}"}, 
+        "url": "{{base_url}}/containers/{{cid}}/items"
+      }
+    },
+    {
+      "name": "4. Verify Container Items",
+      "event": [{"listen": "test", "script": {"exec": ["pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));", "pm.test(\"Item is in container\", () => {", "  const res = pm.response.json();", "  pm.expect(res.value.some(item => item.id === pm.collectionVariables.get(\"item_id\"))).to.be.true;", "});"], "type": "text/javascript"}}],
+      "request": {"method": "GET", "url": "{{base_url}}/containers/{{cid}}/items"}
+    },
+    {
+      "name": "5. Unload Item from Container",
+      "event": [{"listen": "test", "script": {"exec": ["pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));"], "type": "text/javascript"}}],
+      "request": {"method": "DELETE", "url": "{{base_url}}/containers/{{cid}}/items/{{item_id}}"}
+    },
+    {
+      "name": "6. Delete Item",
+      "event": [{"listen": "test", "script": {"exec": ["pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));"], "type": "text/javascript"}}],
+      "request": {"method": "DELETE", "url": "{{base_url}}/items/{{item_id}}"}
+    },
+    {
+      "name": "7. Delete Container",
+      "event": [{"listen": "test", "script": {"exec": ["pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));"], "type": "text/javascript"}}],
+      "request": {"method": "DELETE", "url": "{{base_url}}/containers/{{cid}}"}
+    },
+
+    {
+      "name": "List Items",
+      "request": {"method": "GET", "url": "{{base_url}}/items"}
+    },
+    {
+      "name": "List Containers",
+      "request": {"method": "GET", "url": "{{base_url}}/containers"}
+    },
+    {
+      "name": "Item Status (all)",
+      "request": {"method": "GET", "url": "{{base_url}}/status/items"}
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:8000"},
+    {"key": "item_id", "value": ""},
+    {"key": "cid", "value": ""}
+  ]
+}

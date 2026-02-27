@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargo Tracking System - Phase 4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Socket.IO library -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+
+<body class="role-client">
+    <header class="app-header">
+        <div class="header-content">
+            <h1>Cargo Tracking Dashboard</h1>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <!-- Role Selector -->
+                <div class="role-selector">
+                    <label for="user-role" class="text-secondary text-sm" style="margin-right: 0.5rem;">Role:</label>
+                    <select id="user-role" class="action-select">
+                        <option value="client">Client (View Only)</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="connection-status" id="connection-status">
+                    <span class="status-indicator disconnected"></span>
+                    <span class="status-text">Disconnected</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- Containers Section -->
+        <section class="panel containers-panel">
+            <div class="panel-header">
+                <h2>Containers</h2>
+                <button class="btn btn-primary admin-only" id="btn-new-container">New Container</button>
+            </div>
+            <div class="grid" id="containers-grid">
+                <!-- Container cards will be injected here -->
+            </div>
+        </section>
+
+        <!-- Unassigned Items Section -->
+        <section class="panel items-panel">
+            <div class="panel-header">
+                <h2>Unassigned Cargo Items</h2>
+                <button class="btn btn-primary admin-only" id="btn-new-item">New Cargo Item</button>
+            </div>
+            <div class="list" id="unassigned-items-list">
+                <!-- Item rows will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal: New Container -->
+    <div class="modal-overlay hidden" id="modal-container">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Create Container</h3>
+                <button class="btn-close" id="btn-close-container-modal">&times;</button>
+            </div>
+            <form id="form-container">
+                <div class="form-group">
+                    <label for="cont-cid">Container ID</label>
+                    <input type="text" id="cont-cid" required placeholder="e.g., C-101">
+                </div>
+                <div class="form-group">
+                    <label for="cont-desc">Description</label>
+                    <input type="text" id="cont-desc" required placeholder="Electronics cargo">
+                </div>
+                <div class="form-group">
+                    <label for="cont-type">Type</label>
+                    <select id="cont-type">
+                        <option value="standard">Standard</option>
+                        <option value="refrigerated">Refrigerated</option>
+                        <option value="hazardous">Hazardous</option>
+                    </select>
+                </div>
+                <!-- Location: lat, lng -->
+                <div class="form-group row">
+                    <div class="col">
+                        <label for="cont-lat">Latitude</label>
+                        <input type="number" step="any" id="cont-lat" required value="0">
+                    </div>
+                    <div class="col">
+                        <label for="cont-lng">Longitude</label>
+                        <input type="number" step="any" id="cont-lng" required value="0">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: New Item -->
+    <div class="modal-overlay hidden" id="modal-item">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Create Cargo Item</h3>
+                <button class="btn-close" id="btn-close-item-modal">&times;</button>
+            </div>
+            <form id="form-item">
+                <div class="form-group">
+                    <label for="item-sender">Sender Name</label>
+                    <input type="text" id="item-sender" required>
+                </div>
+                <div class="form-group">
+                    <label for="item-recip">Recipient Name</label>
+                    <input type="text" id="item-recip" required>
+                </div>
+                <div class="form-group">
+                    <label for="item-addr">Recipient Address</label>
+                    <input type="text" id="item-addr" required>
+                </div>
+                <div class="form-group">
+                    <label for="item-owner">Owner (API/User)</label>
+                    <input type="text" id="item-owner" required value="web-ui">
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Container Location -->
+    <div class="modal-overlay hidden" id="modal-edit-location">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Update Container Location</h3>
+                <button class="btn-close" id="btn-close-edit-modal">&times;</button>
+            </div>
+            <form id="form-edit-location">
+                <input type="hidden" id="edit-cid">
+                <div class="form-group row">
+                    <div class="col">
+                        <label for="edit-lat">Latitude</label>
+                        <input type="number" step="any" id="edit-lat" required>
+                    </div>
+                    <div class="col">
+                        <label for="edit-lng">Longitude</label>
+                        <input type="number" step="any" id="edit-lng" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

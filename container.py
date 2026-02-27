@@ -86,11 +86,11 @@ class Container:
         """Mark the container as deleted, unload items, and notify trackers."""
         if self._deleted:
             return
-        self._deleted = True
 
-        # Unload all items
+        # Unload all items before marking as deleted to avoid RuntimeError
         self.unload(list(self._items))
 
+        self._deleted = True
         # Notify trackers of the deletion
         self.updated()
         self._trackers.clear()
