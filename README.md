@@ -1,16 +1,11 @@
 # Cargo Tracking System
 
-Project selection: **Flask (Python) & Web Frontend**
-
-Project members:
-- TODO: Name Surname (Student ID)
-- TODO: Name Surname (Student ID)
 
 ## What this project does
 This project is a comprehensive Cargo Tracking System featuring a layered architecture encompassing:
-- **Core Domain Logic (Phase 2):** Object-oriented modeling of Cargo Items, Containers, and Trackers, providing local tracking and container management capabilities.
-- **REST API (Phase 3):** A stateless API built with Flask, exposing CRUD endpoints for manipulating cargo and containers using JSON.
-- **Web Frontend (Phase 4):** A user interface with real-time updates via SocketIO and role-based access control (Admin/Client).
+- **Core Domain Logic:** Object-oriented modeling of Cargo Items, Containers, and Trackers, providing local tracking and container management capabilities.
+- **REST API:** A stateless API built with Flask, exposing CRUD endpoints for manipulating cargo and containers using JSON.
+- **Web Frontend:** A user interface with real-time updates via SocketIO and role-based access control (Admin/Client).
 
 ## Repository contents
 - `app.py` — Flask application, REST endpoints, and WebSocket event handlers.
